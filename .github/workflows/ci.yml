@@ -2,7 +2,6 @@ name: CI
 
 on:
   push:
-    branches: ["main"]
   pull_request:
     branches: ["main"]
 
@@ -181,7 +180,8 @@ jobs:
   # ── Job 5: Browser tests — critical flows end to end ──────────────────────────
   e2e:
     name: Browser tests (Playwright)
-    runs-on: ubuntu-latest
+    # Keep this runner compatible with the Chromium build in the Playwright lockfile.
+    runs-on: ubuntu-24.04
 
     defaults:
       run:
