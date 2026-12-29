@@ -26,12 +26,12 @@ test.describe('Token refresh', () => {
 
     await expect(page).toHaveURL(/\/dashboard$/)
     // The requests 401'd, refreshed and retried; the user just sees their data.
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem('fitforge_token')))
+      .toMatch(/^access-rotated-/)
     await expect(page.getByRole('heading', { name: 'Your Training Overview' })).toBeVisible()
     await expect(page.getByRole('alert')).toHaveCount(0)
     expect(api.calls['/api/auth/refresh']).toBeGreaterThanOrEqual(1)
-
-    const stored = await page.evaluate(() => localStorage.getItem('fitforge_token'))
-    expect(stored).toMatch(/^access-rotated-/)
   })
 
   test('losing a rotation race to another tab does not end the session', async ({ page }) => {
